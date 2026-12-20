@@ -21,7 +21,7 @@ RUN chmod +x start.sh
 # Expose port 8080 to access the server ???
 EXPOSE 5000
 
-# Start your main py app
+# Start your main py app - test comment
 
 CMD ["./start.sh"]
 
