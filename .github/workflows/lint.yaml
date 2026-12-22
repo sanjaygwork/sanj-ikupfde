@@ -1,0 +1,27 @@
+name: Python Lint
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Run Ruff linter
+        uses: astral-sh/ruff-action@v4
+        with:
+          args: "check --output-format=github"
+
+      - name: Run Ruff format check
+        uses: astral-sh/ruff-action@v4
+        with:
+          args: "format --check --diff"
