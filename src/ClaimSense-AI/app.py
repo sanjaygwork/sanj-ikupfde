@@ -42,7 +42,7 @@ def home():
 def page(page):
     if page not in dict(NAV):
         abort(404)
-    return render_template("page.html", nav=NAV, active=page, page=page)
+   return render_template("page.html", nav=NAV, active=page, page=page)
 
 
 @app.route("/api/claims/<claim_id>")
