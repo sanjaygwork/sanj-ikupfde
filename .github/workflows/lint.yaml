@@ -1,17 +1,17 @@
-name: Python Lint
+name: Sanj-Python Lint
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, ikdev1 ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, ikdev1 ]
 
 permissions:
   contents: read
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
