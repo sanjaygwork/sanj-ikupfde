@@ -48,7 +48,7 @@ def page(page):
 @app.route("/api/claims/<claim_id>")
 def get_claim(claim_id):
     claim_id = claim_id.strip()
-    try:
+  try:
         with get_connection() as conn:
             with conn.cursor() as cur:
                 cur.execute("SELECT * FROM claims WHERE claim_id = :id", id=claim_id)
@@ -72,4 +72,4 @@ if __name__ == "__main__":
         host=os.getenv("APP_HOST", "127.0.0.1"),
         port=int(os.getenv("APP_PORT", "5000")),
         debug=os.getenv("APP_DEBUG", "0") == "1",
-    )
+    ))
